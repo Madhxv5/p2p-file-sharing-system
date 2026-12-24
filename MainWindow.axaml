@@ -1,0 +1,50 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="OfflineP2PShare.MainWindow" Title="Offline P2P Share" Width="1120" Height="780" MinWidth="900" MinHeight="650" WindowStartupLocation="CenterScreen">
+  <Grid RowDefinitions="Auto,*" Margin="26">
+    <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,22">
+      <StackPanel Spacing="5"><TextBlock Text="Offline P2P Share" FontSize="28" FontWeight="Bold"/><TextBlock Text="Private local-network file transfer · No internet required" Classes="muted" FontSize="13"/></StackPanel>
+      <Border Grid.Column="1" Background="#163B31" CornerRadius="18" Padding="13,8" VerticalAlignment="Center"><StackPanel Orientation="Horizontal" Spacing="8"><Ellipse Width="8" Height="8" Fill="#42D6A4" VerticalAlignment="Center"/><TextBlock Text="LOCAL TRANSFER" Foreground="#9BF0D0" FontSize="11" FontWeight="Bold" VerticalAlignment="Center"/></StackPanel></Border>
+    </Grid>
+    <Grid Grid.Row="1" ColumnDefinitions="1.15*,1*" RowDefinitions="Auto,Auto,*" ColumnSpacing="18" RowSpacing="18">
+      <Border Grid.Row="0" Grid.Column="0" Classes="panel">
+        <StackPanel Spacing="13">
+          <TextBlock Text="Send a file" FontSize="19" FontWeight="SemiBold"/>
+          <TextBlock Text="Receiver IP address" Classes="muted" FontSize="12"/>
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8"><TextBox x:Name="IpTextBox" Watermark="e.g. 192.168.1.20"/><Button x:Name="DiscoverButton" Grid.Column="1" Content="Find devices"/></Grid>
+          <TextBlock Text="Selected file" Classes="muted" FontSize="12"/>
+          <Border Background="#111722" BorderBrush="#2B3445" BorderThickness="1" CornerRadius="9" Padding="12">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10"><Border Background="#26345A" CornerRadius="8" Width="42" Height="42" VerticalAlignment="Center"><TextBlock Text="FILE" FontSize="10" FontWeight="Bold" Foreground="#B9C8FF" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="3"><TextBlock x:Name="SelectedFileText" Text="No file selected" TextTrimming="CharacterEllipsis"/><TextBlock x:Name="SelectedFileSizeText" Text="Choose a file to begin" Classes="muted" FontSize="12"/></StackPanel></Grid>
+          </Border>
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8"><Button x:Name="ChooseFileButton" Content="Choose file"/><Button x:Name="SendButton" Grid.Column="1" Content="Send file" Classes="primary" IsEnabled="False"/></Grid>
+          <TextBlock Text="TCP port 5000 · Devices need a reachable local IP connection." Classes="muted" FontSize="11" TextWrapping="Wrap"/>
+        </StackPanel>
+      </Border>
+      <Border Grid.Row="0" Grid.Column="1" Classes="panel">
+        <StackPanel Spacing="13">
+          <TextBlock Text="This device" FontSize="19" FontWeight="SemiBold"/>
+          <TextBlock x:Name="DeviceNameText" Text="Device: starting…" FontSize="13"/>
+          <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+            <Border Background="#111722" CornerRadius="9" Padding="12"><StackPanel Spacing="5"><TextBlock Text="TCP PORT" Classes="muted" FontSize="10" FontWeight="Bold"/><TextBlock Text="5000" FontSize="23" FontWeight="Bold"/></StackPanel></Border>
+            <Border Grid.Column="1" Background="#111722" CornerRadius="9" Padding="12"><StackPanel Spacing="5"><TextBlock Text="DISCOVERY" Classes="muted" FontSize="10" FontWeight="Bold"/><TextBlock Text="UDP 5001" FontSize="23" FontWeight="Bold"/></StackPanel></Border>
+          </Grid>
+          <TextBlock Text="Receive folder" Classes="muted" FontSize="12"/><TextBlock x:Name="ReceiveFolderText" TextWrapping="Wrap" FontSize="12"/><Button x:Name="OpenFolderButton" Content="Open received files folder" HorizontalAlignment="Stretch"/>
+        </StackPanel>
+      </Border>
+      <Border Grid.Row="1" Grid.ColumnSpan="2" Classes="panel">
+        <StackPanel Spacing="12">
+          <Grid ColumnDefinitions="*,Auto"><TextBlock Text="Transfer activity" FontSize="19" FontWeight="SemiBold"/><TextBlock x:Name="StatusBadge" Grid.Column="1" Text="Starting services…" Foreground="#B9C8FF" FontSize="12" VerticalAlignment="Center"/></Grid>
+          <ProgressBar x:Name="TransferProgress" Minimum="0" Maximum="100" Value="0" Height="9"/>
+          <Grid ColumnDefinitions="*,Auto"><TextBlock x:Name="ProgressText" Text="Ready for transfers" Classes="muted" FontSize="12"/><TextBlock x:Name="SpeedText" Grid.Column="1" Text="— MB/s" Classes="muted" FontSize="12"/></Grid>
+        </StackPanel>
+      </Border>
+      <Border Grid.Row="2" Grid.ColumnSpan="2" Classes="panel">
+        <Grid RowDefinitions="Auto,*" ColumnDefinitions="*,Auto" RowSpacing="12">
+          <StackPanel Spacing="4"><TextBlock Text="Nearby devices" FontSize="19" FontWeight="SemiBold"/><TextBlock Text="Devices responding to local UDP discovery appear here." Classes="muted" FontSize="12"/></StackPanel>
+          <Button x:Name="RefreshButton" Grid.Column="1" Content="Refresh"/>
+          <ListBox x:Name="PeersList" Grid.Row="1" Grid.ColumnSpan="2" Background="#111722" BorderBrush="#2B3445" BorderThickness="1">
+            <ListBox.ItemTemplate><DataTemplate><Grid ColumnDefinitions="Auto,*,Auto" Margin="5" ColumnSpacing="10"><Border Background="#26345A" CornerRadius="8" Width="38" Height="38"><TextBlock Text="PC" Foreground="#B9C8FF" FontWeight="Bold" FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="3"><TextBlock Text="{Binding Name}" FontWeight="SemiBold"/><TextBlock Text="{Binding Ip}" Classes="muted" FontSize="12"/></StackPanel><TextBlock Grid.Column="2" Text="Select" Classes="muted" VerticalAlignment="Center" FontSize="11"/></Grid></DataTemplate></ListBox.ItemTemplate>
+          </ListBox>
+        </Grid>
+      </Border>
+    </Grid>
+  </Grid>
+</Window>
